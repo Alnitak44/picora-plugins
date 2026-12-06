@@ -2,6 +2,49 @@
   "schemaVersion": 1,
   "plugins": [
     {
+      "id": "io.github.alnitak44.picora.tutu-to",
+      "name": "兔兔图床 tutu.to",
+      "description": "兔兔图床（tutu.to）：游客免登录上传，或填 API Key 走官方 API v2 长期保存。需 Picora 1.1.0+。",
+      "author": "Alnitak44",
+      "repository": "https://github.com/Alnitak44/picora-plugin-tutu-to",
+      "version": "2.0.0",
+      "runtime": "http-v2",
+      "packageVersion": 1,
+      "minAppVersion": "1.1.0",
+      "mark": "兔",
+      "tags": [
+        "token",
+        "custom-url"
+      ],
+      "requiresAuth": true,
+      "example": false,
+      "sha256": "1c29178d97882c0b2212b50f7249296816c343c30cbe3edc24bbe13d8ef1764d",
+      "size": 5535,
+      "downloadUrl": "https://github.com/Alnitak44/picora-plugin-tutu-to/releases/download/v2.0.0/tutu-to-2.0.0.picora-plugin.zip",
+      "repositoryId": 1485861619
+    },
+    {
+      "id": "io.github.alnitak44.picora.remit-ee",
+      "name": "Remit.ee 图床",
+      "description": "Remit.ee 免费图床（img.remit.ee）适配：无需注册，单文件最大 20MB，支持图片、PDF 与视频。",
+      "author": "Alnitak44",
+      "repository": "https://github.com/Alnitak44/picora-plugin-remit-ee",
+      "version": "1.0.0",
+      "runtime": "http-v2",
+      "packageVersion": 1,
+      "minAppVersion": "1.0.8",
+      "mark": "RE",
+      "tags": [
+        "custom-url"
+      ],
+      "requiresAuth": false,
+      "example": false,
+      "sha256": "754efb709decc85713bd4ecb7b4065b42aeca31b40e45c9a66ec06a1488d2323",
+      "size": 5171,
+      "downloadUrl": "https://github.com/Alnitak44/picora-plugin-remit-ee/releases/download/v1.0.0/remit-ee-1.0.0.picora-plugin.zip",
+      "repositoryId": 1485861509
+    },
+    {
       "id": "io.github.alnitak44.picmo",
       "name": "Picmo 图床",
       "description": "Picmo 图床（picmo.cn）适配：可选游客上传（图片保留 1 小时）或 API Token 登录上传（长期保存）。",
