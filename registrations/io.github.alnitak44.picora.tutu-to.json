@@ -1,0 +1,17 @@
+{
+  "id": "io.github.alnitak44.picora.tutu-to",
+  "releaseRepository": "Alnitak44/picora-plugin-tutu-to",
+  "assetPrefix": "tutu-to-",
+  "minAppVersion": "1.1.0",
+  "allowedLinks": [
+    "tutu.to"
+  ],
+  "approvedPermissions": {
+    "network": [
+      "config.baseUrl"
+    ],
+    "readSelectedFile": true,
+    "allowInsecureHttp": false,
+    "deleteUploadedFile": false
+  }
+}
