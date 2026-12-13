@@ -2,6 +2,28 @@
   "schemaVersion": 1,
   "plugins": [
     {
+      "id": "io.github.alnitak44.picora.jsimages",
+      "name": "JSimages 图床",
+      "description": "连接自建的 JSimages（Cloudflare R2 图床）服务，支持无需认证与账号密码两种上传方式。",
+      "author": "Alnitak44",
+      "repository": "https://github.com/Alnitak44/picora-plugin-jsimages",
+      "version": "1.0.0-beta.1",
+      "runtime": "http-v2",
+      "packageVersion": 1,
+      "minAppVersion": "1.1.0",
+      "mark": "JS",
+      "tags": [
+        "account",
+        "custom-url"
+      ],
+      "requiresAuth": true,
+      "example": false,
+      "sha256": "1bbcdc0f01d798a036ec449178a3b5da9011b5759f48d76ea8092919be8ee353",
+      "size": 4727,
+      "downloadUrl": "https://github.com/Alnitak44/picora-plugin-jsimages/releases/download/v1.0.0-beta.1/jsimages-1.0.0-beta.1.picora-plugin.zip",
+      "repositoryId": 1495233729
+    },
+    {
       "id": "io.github.alnitak44.picora.tutu-to",
       "name": "兔兔图床 tutu.to",
       "description": "兔兔图床（tutu.to）：游客免登录上传，或填 API Key 走官方 API v2 长期保存。需 Picora 1.1.0+。",
