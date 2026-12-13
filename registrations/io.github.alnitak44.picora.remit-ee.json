@@ -3,12 +3,9 @@
   "releaseRepository": "Alnitak44/picora-plugin-remit-ee",
   "assetPrefix": "remit-ee-",
   "minAppVersion": "1.0.8",
-  "allowedLinks": [
-    "img.remit.ee"
-  ],
   "approvedPermissions": {
     "network": [
-      "config.baseUrl"
+      "img.remit.ee"
     ],
     "readSelectedFile": true,
     "allowInsecureHttp": false,

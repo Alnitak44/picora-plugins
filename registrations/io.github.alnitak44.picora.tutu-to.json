@@ -3,12 +3,9 @@
   "releaseRepository": "Alnitak44/picora-plugin-tutu-to",
   "assetPrefix": "tutu-to-",
   "minAppVersion": "1.1.0",
-  "allowedLinks": [
-    "tutu.to"
-  ],
   "approvedPermissions": {
     "network": [
-      "config.baseUrl"
+      "tutu.to"
     ],
     "readSelectedFile": true,
     "allowInsecureHttp": false,
