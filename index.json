@@ -2,6 +2,29 @@
   "schemaVersion": 1,
   "plugins": [
     {
+      "id": "io.github.alnitak44.picora.oneimg",
+      "name": "初春图床 OneImg",
+      "description": "连接自托管图床 OneImg（初春图床），用 API Token 上传，支持单张图片云端删除。",
+      "author": "alnitak44",
+      "repository": "https://github.com/alnitak44/picora-plugin-oneimg",
+      "version": "1.0.0-beta.1",
+      "runtime": "http-v2",
+      "packageVersion": 1,
+      "minAppVersion": "1.0.8",
+      "mark": "OI",
+      "tags": [
+        "token",
+        "custom-url",
+        "cloud-delete"
+      ],
+      "requiresAuth": true,
+      "example": false,
+      "sha256": "4cf4fedc790619e9459b3b218f6ec9da0976aa422ee07b8ec9de2b7cfbb5fdbf",
+      "size": 5903,
+      "downloadUrl": "https://github.com/Alnitak44/picora-plugin-oneimg/releases/download/v1.0.0-beta.1/oneimg-1.0.0-beta.1.picora-plugin.zip",
+      "repositoryId": 1495263248
+    },
+    {
       "id": "io.github.alnitak44.picora.jsimages",
       "name": "JSimages 图床",
       "description": "连接自建的 JSimages（Cloudflare R2 图床）服务，支持无需认证与账号密码两种上传方式。",

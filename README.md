@@ -7,6 +7,7 @@
 <!-- catalog:start -->
 | 插件 | 作者 | 版本 | 说明 |
 | --- | --- | --- | --- |
+| [初春图床 OneImg](https://github.com/alnitak44/picora-plugin-oneimg) | alnitak44 | 1.0.0-beta.1 | 连接自托管图床 OneImg（初春图床），用 API Token 上传，支持单张图片云端删除。 |
 | [JSimages 图床](https://github.com/Alnitak44/picora-plugin-jsimages) | Alnitak44 | 1.0.0-beta.1 | 连接自建的 JSimages（Cloudflare R2 图床）服务，支持无需认证与账号密码两种上传方式。 |
 | [兔兔图床 tutu.to](https://github.com/Alnitak44/picora-plugin-tutu-to) | Alnitak44 | 2.0.1 | 兔兔图床（tutu.to）：游客免登录上传，或填 API Key 走官方 API v2 长期保存。需 Picora 1.1.0+。 |
 | [Remit.ee 图床](https://github.com/Alnitak44/picora-plugin-remit-ee) | Alnitak44 | 1.0.1 | Remit.ee 免费图床（img.remit.ee）适配：无需注册，单文件最大 20MB，支持图片、PDF 与视频。 |
