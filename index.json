@@ -2,6 +2,29 @@
   "schemaVersion": 1,
   "plugins": [
     {
+      "id": "io.github.alnitak44.picora.buling",
+      "name": "布灵图床",
+      "description": "布灵图床（buling-imgbed）适配：账号密码登录获取 JWT 后上传，直链拼接 R2 自定义域名，支持云端删除。",
+      "author": "Alnitak44",
+      "repository": "https://github.com/Alnitak44/picora-plugin-buling",
+      "version": "1.1.0",
+      "runtime": "http-v2",
+      "packageVersion": 1,
+      "minAppVersion": "1.1.1",
+      "mark": "BL",
+      "tags": [
+        "account",
+        "custom-url",
+        "cloud-delete"
+      ],
+      "requiresAuth": true,
+      "example": false,
+      "sha256": "710a2eaf3783c49e4c0636adc2ca36d56c7bbba723688a2781c956590c03ce99",
+      "size": 3953,
+      "downloadUrl": "https://github.com/Alnitak44/picora-plugin-buling/releases/download/v1.1.0/buling-1.1.0.picora-plugin.zip",
+      "repositoryId": 1496386224
+    },
+    {
       "id": "io.github.alnitak44.picora.oneimg",
       "name": "初春图床 OneImg",
       "description": "连接自托管图床 OneImg（初春图床），用 API Token 上传，支持单张图片云端删除。",
