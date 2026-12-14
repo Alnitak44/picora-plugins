@@ -297,6 +297,7 @@ def parse_package(
     check_mark=True,
     canonical_repository=None,
     repository_redirect=None,
+    check_repository=True,
 ):
     if len(data) > MAX_ZIP:
         fail("ZIP exceeds 10 MB")
@@ -383,7 +384,7 @@ def parse_package(
     if canonical_repository:
         allowed_paths.add(f"/{canonical_repository}".casefold())
     declared_path = parsed_repo.path.rstrip("/").casefold()
-    if declared_path not in allowed_paths:
+    if check_repository and declared_path not in allowed_paths:
         # 仓库改名后，旧 Release 里的 repository 仍指向旧地址；只要 GitHub 把它重定向到
         # 同一个仓库，就说明是同一份源码，接受并提示作者下次发版时更新。
         redirected = None
@@ -396,6 +397,7 @@ def parse_package(
                     f"https://github.com/{redirected}；建议下次发版时更新为 "
                     f"https://github.com/{registration['releaseRepository']}"
                 )
+            repository = f"https://github.com/{registration['releaseRepository']}"
         else:
             fail(
                 f"{registration['id']}: plugin.json 的 repository={repository}，"
@@ -484,10 +486,18 @@ class GitHub:
             cache = self._canonical_cache = {}
         key = repository.casefold()
         if key not in cache:
+            info = None
             try:
                 info = self.repo_info(repository)
             except urllib.error.HTTPError:
                 info = None
+            if info is None and self.token:
+                # Actions 的安装令牌只能看到本仓库；旧名字的 301 重定向改用匿名查询。
+                # 匿名查询受共享 IP 限流影响，失败时按“无法确认重定向”处理。
+                try:
+                    info = GitHub().repo_info(repository)
+                except (urllib.error.HTTPError, urllib.error.URLError, OSError):
+                    info = None
             cache[key] = info["full_name"] if info else None
         return cache[key]
 
@@ -573,6 +583,7 @@ def build(registrations, github, retired=None, bindings=None):
                         observed_ids=observed_ids, emit_warnings=False, check_mark=False,
                         canonical_repository=canonical,
                         repository_redirect=repository_redirect,
+                        check_repository=False,
                     )
                 except (ValueError, zipfile.BadZipFile) as error:
                     fail(f"{registration['id']}: Release 附件 {name} 校验失败：{error}")

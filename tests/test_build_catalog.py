@@ -686,6 +686,19 @@ class CatalogBuilderTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "repository"):
                 build(Path(temp), NoRedirectGitHub(), [], {PLUGIN_ID: 7})
 
+    def test_historical_release_may_keep_a_stale_repository_url(self):
+        github = FakeGitHub(["1.0.0", "1.0.1"])
+        old_url = github.release_list[0]["assets"][0]["browser_download_url"]
+        github.assets[old_url] = package(
+            "1.0.0", metadata_changes={"repository": "https://github.com/example/picora-plugin-old"}
+        )
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+            path = Path(temp) / f"{PLUGIN_ID}.json"
+            path.write_text(json.dumps(REGISTRATION), encoding="utf-8")
+            entry = build(Path(temp), github)["plugins"][0]
+        self.assertEqual(entry["version"], "1.0.1")
+        self.assertEqual(entry["repository"], f"https://github.com/{REPOSITORY}")
+
     def test_first_time_binding_requires_a_matching_repository_name(self):
         class RenamedGitHub:
             def repo_info(self, repository):
