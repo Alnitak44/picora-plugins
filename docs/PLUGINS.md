@@ -87,7 +87,7 @@ host.picora-plugin.zip
 | `packageVersion` | 整数 | 是 | ZIP 包格式版本，当前固定为 `1` |
 | `runtime` | 字符串 | 是 | 使用 `http-v1` 或 `http-v2`，与入口程序的 `schemaVersion` 对应 |
 | `entry` | 字符串 | 是 | 包内 JSON 程序路径，例如 `uploader.json`；不能指向 `plugin.json` 或 `assets/` |
-| `id` | 字符串 | 是 | 插件唯一标识，使用小写反向域名格式，最长 80 字符；发布后保持稳定 |
+| `id` | 字符串 | 是 | 插件唯一标识，使用小写反向域名格式，最长 80 字符；发布后保持稳定。只需全局唯一，不强制绑定 GitHub 用户名，也不要求与仓库名相关 |
 | `name` | 字符串 | 是 | 插件与图床类型的显示名称，最长 60 字符 |
 | `version` | 字符串 | 是 | 插件版本，使用 SemVer，例如 `1.0.0`，最长 30 字符 |
 | `description` | 字符串 | 是 | 功能简介，最长 160 字符 |

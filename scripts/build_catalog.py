@@ -269,8 +269,6 @@ def load_registration(path):
         fail(f"{path}: legacy registration is not supported")
     if repo.lower() == CATALOG_REPOSITORY.lower():
         fail(f"{path}: plugins must publish in their own repository")
-    if not plugin_id.startswith(f"io.github.{repo.split('/')[0].lower()}."):
-        fail(f"{path}: id must use the GitHub owner's io.github namespace")
     min_version = item.get("minAppVersion")
     if not isinstance(min_version, str):
         fail(f"{path}: missing minAppVersion")

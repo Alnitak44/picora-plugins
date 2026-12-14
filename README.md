@@ -28,7 +28,7 @@
 
 详细步骤见 [贡献指南](CONTRIBUTING.md)；开发者可通过[退出收录](CONTRIBUTING.md#%E9%80%80%E5%87%BA%E6%94%B6%E5%BD%95)申请移除自己的插件。
 
-1. 按 [Picora 插件协议](docs/PLUGINS.md)制作并测试 ZIP，在自己的公开 GitHub 仓库创建 Release，上传 ZIP 附件。
+1. 按 [Picora 插件协议](docs/PLUGINS.md)制作并测试 ZIP，在自己的公开 GitHub 仓库创建 Release，上传 ZIP 附件。仓库名和插件 ID 都可自由命名，不必带 `picora-plugin-` 前缀或 GitHub 用户名。
 2. Fork 本仓库，在 `registrations/<插件 ID>.json` 新增一份登记文件，然后提交 PR。[通用登记示例](examples/io.github.example.picora.demo.json)可作为起点。
 3. CI 从 Release 读取 ZIP，检查 ID、运行时、请求权限和包结构，并自动生成 `index.json` 与上面的表格。维护者审核首发插件及其请求权限后合并。
 4. 后续发布新版本的 ZIP 即可。仓库计划每小时检查 Release；若请求权限发生变化，需要通过 PR 更新登记文件并接受审核。

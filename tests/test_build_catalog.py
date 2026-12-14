@@ -352,12 +352,15 @@ class CatalogBuilderTests(unittest.TestCase):
             catalog = build(Path(temp), github)
         self.assertEqual(catalog["plugins"][0]["version"], "1.1.0")
 
-    def test_account_namespace_and_unsupported_legacy_field(self):
+    def test_plugin_id_is_not_tied_to_repository_owner(self):
         with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
             path = Path(temp) / f"{PLUGIN_ID}.json"
             path.write_text(json.dumps({**REGISTRATION, "releaseRepository": "another/repo"}), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "io.github namespace"):
-                load_registration(path)
+            self.assertEqual(load_registration(path)["releaseRepository"], "another/repo")
+
+    def test_unsupported_legacy_field(self):
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+            path = Path(temp) / f"{PLUGIN_ID}.json"
             for flag in [True, False]:
                 path.write_text(json.dumps({**REGISTRATION, "legacy": flag}), encoding="utf-8")
                 with self.assertRaisesRegex(ValueError, "legacy registration"):

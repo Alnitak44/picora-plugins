@@ -3,9 +3,9 @@
 ## 首次收录
 
 1. 按 [插件协议](docs/PLUGINS.md)制作插件，在 Picora 中使用本地 ZIP 测试。
-2. 将源码与说明放在自己控制的公开 GitHub 仓库，在该仓库的 Release 中上传 `.picora-plugin.zip` 附件。ZIP 根目录需包含 `plugin.json`、入口 JSON、`readme.md` 和所引用的资源。
+2. 将源码与说明放在自己控制的公开 GitHub 仓库（仓库名可自由命名，不必带 `picora-plugin-` 前缀），在该仓库的 Release 中上传 `.picora-plugin.zip` 附件。ZIP 根目录需包含 `plugin.json`、入口 JSON、`readme.md` 和所引用的资源。
 3. Fork 本仓库，复制 [登记示例](examples/io.github.example.picora.demo.json)到 `registrations/<插件 ID>.json`，修改以下字段后提交 PR：
-   - `id`：与 ZIP 中的 `plugin.json` 完全相同。新插件使用 `io.github.<你的 GitHub 用户名小写>.<插件名>`。
+   - `id`：与 ZIP 中的 `plugin.json` 完全相同。只需全局唯一、小写反向域名格式（例如 `com.example.host`），发布后保持稳定；不强制绑定 GitHub 用户名，也不要求与仓库名相关。
    - `releaseRepository`：`用户名/仓库名`。ZIP 元信息中的 `repository` 应指向这个仓库。
    - `minAppVersion`：插件所需的 Picora 最低版本；`http-v2` 至少为 `1.0.1`。
    - `approvedPermissions`：与 ZIP 内入口 JSON 的 `permissions` 对应。网络目标会在首次收录时由维护者审核。
@@ -51,7 +51,7 @@
 | 检查项 | 正确写法 |
 | --- | --- |
 | Release 附件名 | 推荐 `imgloc-1.1.0.picora-plugin.zip`；常见的重复 `.zip` 或 `.picora.plugin.zip` 会在 ZIP 校验通过后自动兼容并提示警告。仍不能使用草稿、预发布或自动生成的 Source code ZIP。 |
-| 登记文件名 | `registrations/io.github.alnitak44.imgloc.json`；包含完整 ID 和 `.json` 后缀，与 ZIP 内的 `id` 一致。 |
+| 登记文件名 | `registrations/<插件 ID>.json`，例如 `registrations/io.github.alnitak44.imgloc.json`；包含完整 ID 和 `.json` 后缀，与 ZIP 内的 `id` 一致。 |
 | 网络权限 | `"network": ["imgloc.com"]`；填写主机名，不带 `https://` 或路径，与入口程序权限一致。 |
 | 图标文字 `mark` | 可省略，默认 `P`；填写时使用 1–3 个字符，例如 `SB`。非法值会阻止收录，修改插件包后须递增版本重新发布。 |
 | 源码地址 | `releaseRepository` 使用 `用户名/仓库名`；ZIP 内 `repository` 若填写，须使用同一仓库的 HTTPS 根 URL。未填写时目录自动从登记文件补出链接。 |
