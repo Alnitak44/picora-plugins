@@ -30,11 +30,11 @@
 
 仓库改名或转移给其他账号时，目录会按新名称自动跟随（内部用 GitHub 仓库数字 ID 校验，改名/转移不会变）；如果旧地址失效，会按删库自动注销。细节见[插件提交流程](docs/插件提交流程.md#仓库改名与转移)。
 
-插件名称、作者、简介、图标、颜色和版本都取自 ZIP 内的 `plugin.json`，不写在登记文件里，所以这些内容改动只要随新版本发布就自动同步，不需要提 PR。同理，只有 `plugin.json` 里的改动才会进入目录，改源码仓库而不发 Release 不会生效。
+插件名称、作者、简介、图标、颜色和版本都取自 ZIP 内的 `plugin.json`，不写在登记文件里，所以这些内容改动只要随新版本发布就自动同步，不需要提 PR。图标会由目录构建器单独提取到 `icons/`，客户端列表无需下载完整 ZIP；图标最大 128 KB，失败时回退到 `mark`。同理，只有 `plugin.json` 里的改动才会进入目录，改源码仓库而不发 Release 不会生效。
 
 若新版本增加或改变网络目标、不安全 HTTP 或云端删除权限，自动更新会停止。请先对登记文件中的 `approvedPermissions` 提交 PR，说明变化并等待审核。Picora 用户安装更新时仍会看到插件的实际权限。
 
-开始使用 `http-v2`、条件 JSON 字段、`config[].role`、`config[].input`、`authModes` 等新能力时，请一并提 PR 抬高登记文件的 `minAppVersion`：目录不会替你推导这个值，写低了会让旧客户端在安装阶段拒绝该插件。`role` 至少 `1.0.8`，`input` 与 `authModes` 至少 `1.1.0`。
+开始使用 `http-v2`、条件 JSON 字段、`config[].role`、`config[].input`、`authModes`、响应 URL 模板或删除凭证等新能力时，请一并提 PR 抬高登记文件的 `minAppVersion`：目录不会替你推导这个值，写低了会让旧客户端在安装阶段拒绝该插件。`role` 至少 `1.0.8`，`input` 与 `authModes` 至少 `1.1.0`，`response-url-template` 与 `delete-credentials` 至少 `1.1.1`。
 
 ## 退出收录
 

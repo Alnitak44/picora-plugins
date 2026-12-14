@@ -20,6 +20,8 @@ REPO_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]*/[A-Za-z0-9_.-]+$")
 VERSION_RE = re.compile(r"^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$")
 MAX_ZIP = 10 * 1024 * 1024
 MAX_UNPACKED = 20 * 1024 * 1024
+MAX_ICON_BYTES = 128 * 1024
+ICON_EXTENSIONS = ("png", "jpg", "jpeg", "webp", "gif", "svg")
 CATALOG_REPOSITORY = "Alnitak44/picora-plugins"
 PACKAGE_SUFFIX = ".picora-plugin.zip"
 ACCEPTED_SUFFIXES = (
@@ -298,6 +300,7 @@ def parse_package(
     canonical_repository=None,
     repository_redirect=None,
     check_repository=True,
+    icon_sink=None,
 ):
     if len(data) > MAX_ZIP:
         fail("ZIP exceeds 10 MB")
@@ -329,10 +332,39 @@ def parse_package(
             fail("ZIP is missing the declared program entry")
         program = json.loads(archive.read(entry_path))
         readme = archive.read("readme.md").decode("utf-8", "replace")
+        icon_path = metadata.get("icon")
+        icon_bytes = (
+            archive.read(icon_path)
+            if isinstance(icon_path, str)
+            and icon_path in names
+            and not icon_path.endswith("/")
+            else None
+        )
     if metadata.get("id") != registration["id"]:
         if observed_ids is not None:
             observed_ids.append(metadata.get("id"))
         return None
+    if icon_path is not None:
+        if (
+            not isinstance(icon_path, str)
+            or not icon_path
+            or len(icon_path) > 240
+            or "\\" in icon_path
+            or icon_path.startswith("/")
+            or ":" in icon_path
+            or any(part in ("", ".", "..") for part in icon_path.split("/"))
+            or not icon_path.startswith("assets/")
+        ):
+            fail(f"{registration['id']}: plugin.json 的 icon 必须是 assets/ 中的图片")
+        extension = icon_path.rsplit(".", 1)[-1].lower()
+        if extension not in ICON_EXTENSIONS or icon_bytes is None:
+            fail(f"{registration['id']}: plugin.json 的 icon 指向不存在的图片或格式不受支持")
+        if not icon_bytes or len(icon_bytes) > MAX_ICON_BYTES:
+            fail(
+                f"{registration['id']}: 插件图标不能为空且不能超过 {MAX_ICON_BYTES // 1024} KB"
+            )
+        if icon_sink is not None:
+            icon_sink.append((extension, icon_bytes))
     if metadata.get("packageVersion") != 1:
         fail(f"{registration['id']}: unsupported package metadata")
     runtime = metadata.get("runtime")
@@ -502,7 +534,7 @@ class GitHub:
         return cache[key]
 
 
-def build(registrations, github, retired=None, bindings=None):
+def build(registrations, github, retired=None, bindings=None, icon_files=None):
     if retired is None:
         retired = []
     if bindings is None:
@@ -617,14 +649,27 @@ def build(registrations, github, retired=None, bindings=None):
                 f"{registration['id']}: Release 附件 {latest_name} 命名不规范，但 ZIP 校验通过，已自动收录；"
                 f"以后建议使用以 {PACKAGE_SUFFIX} 结尾的文件名"
             )
+        icon_capture = []
         validated = parse_package(
             latest_data,
             registration,
             canonical_repository=canonical,
             repository_redirect=repository_redirect,
+            icon_sink=icon_capture,
         )
         validated["downloadUrl"] = latest["downloadUrl"]
         validated["repositoryId"] = repository_id
+        if icon_capture:
+            extension, icon_bytes = icon_capture[0]
+            digest = hashlib.sha256(icon_bytes).hexdigest()
+            icon_name = f"{digest}.{extension}"
+            validated["iconUrl"] = (
+                f"https://raw.githubusercontent.com/{CATALOG_REPOSITORY}/main/icons/{icon_name}"
+            )
+            validated["iconSha256"] = digest
+            validated["iconSize"] = len(icon_bytes)
+            if icon_files is not None:
+                icon_files[icon_name] = icon_bytes
         if "*" in registration["approvedPermissions"]["network"]:
             warn(
                 f"{registration['id']}: approvedPermissions 允许任意主机（*）；"
@@ -691,7 +736,14 @@ def main():
         if isinstance(item, dict) and isinstance(item.get("repositoryId"), int)
     }
     retired = []
-    catalog = build(root / "registrations", GitHub(os.environ.get("GITHUB_TOKEN")), retired, bindings)
+    icon_files = {}
+    catalog = build(
+        root / "registrations",
+        GitHub(os.environ.get("GITHUB_TOKEN")),
+        retired,
+        bindings,
+        icon_files,
+    )
     rendered = json.dumps(catalog, ensure_ascii=False, indent=2) + "\n"
     if len(rendered.encode("utf-8")) > 1024 * 1024:
         fail("generated index exceeds the client's 1 MB limit")
@@ -702,6 +754,13 @@ def main():
         return
     for path in retired:
         path.unlink()
+    icons_dir = root / "icons"
+    icons_dir.mkdir(exist_ok=True)
+    for old in icons_dir.iterdir():
+        if old.is_file():
+            old.unlink()
+    for name, data in icon_files.items():
+        (icons_dir / name).write_bytes(data)
     index_path.write_text(rendered, encoding="utf-8", newline="\n")
     readme_path.write_text(readme, encoding="utf-8", newline="\n")
     message = f"Updated {len(catalog['plugins'])} plugins"

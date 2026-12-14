@@ -10,6 +10,7 @@ Picora 原生插件使用 **ZIP 包 + 声明式 HTTP 请求**，不执行脚本�
 - [插件包与元信息](#插件包与元信息)
 - [程序入口与能力声明](#程序入口与能力声明)
 - [配置字段](#配置字段)
+  - [输入限制](#输入限制)
 - [多登录方式](#多登录方式)
 - [属性标签](#属性标签)
 - [网络与文件权限](#网络与文件权限)
@@ -17,6 +18,7 @@ Picora 原生插件使用 **ZIP 包 + 声明式 HTTP 请求**，不执行脚本�
   - [请求体](#请求体)
   - [条件 JSON 字段](#条件-json-字段)
   - [响应解析与业务判断](#响应解析与业务判断)
+  - [响应 URL 模板](#响应-url-模板)
   - [重定向](#重定向)
 - [前置请求与凭证](#前置请求与凭证)
   - [响应导出](#响应导出)
@@ -36,10 +38,26 @@ Picora 原生插件使用 **ZIP 包 + 声明式 HTTP 请求**，不执行脚本�
 | `http-v2` + `conditional-json-fields` | `schemaVersion: 2` | `1.0.4` | 按配置值选择 JSON 请求字段 |
 | `config[].role` | `schemaVersion: 1 / 2` | `1.0.8` | 从字段语义推导插件属性标签 |
 | `http-v2` + `auth-modes` | `schemaVersion: 2` | `1.1.0` | 同一图床提供多种登录方式 |
+| `config[].input` | `schemaVersion: 1 / 2` | `1.1.0` | 限制配置输入字符并给出校验提示 |
+| `http-v2` + `response-url-template` | `schemaVersion: 2` | `1.1.1` | 用配置值与响应值拼接图片直链 |
+| `http-v2` + `delete-credentials` | `schemaVersion: 2` | `1.1.1` | 删除请求复用登录前置请求与凭证缓存 |
 
-`plugin.json` 的 `runtime` 必须与入口程序的 `schemaVersion` 对应。发布到插件仓库时，登记文件的 `minAppVersion` 应覆盖插件使用的全部能力：使用 `role` 时不得低于 `1.0.8`，使用 `authModes` 时不得低于 `1.1.0`；旧版本会因未知字段拒绝安装。插件属性标签由字段的 `role` 推导，登记文件不需要声明。
+`plugin.json` 的 `runtime` 必须与入口程序的 `schemaVersion` 对应。发布到插件仓库时，登记文件的 `minAppVersion` 应覆盖插件使用的全部能力：使用 `role` 时不得低于 `1.0.8`，使用 `authModes` 或 `config[].input` 时不得低于 `1.1.0`，使用响应 URL 模板或删除凭证时不得低于 `1.1.1`；旧版本会因未知字段拒绝安装。插件属性标签由字段的 `role` 推导，登记文件不需要声明。
 
 未知程序字段、不支持的运行时或能力、越权模板引用均会在安装阶段报错，不会忽略关键字段。PicGo 的 Node.js 插件不能直接作为 Picora 原生插件安装。
+
+### 按版本选择最低支持版本
+
+| 插件使用的功能 | 建议 `minAppVersion` |
+| --- | --- |
+| 基础上传、配置字段、单次 HTTP 请求 | `1.0.0` |
+| 前置请求、凭证缓存、业务条件、受控刷新、逐跳重定向、云删除 | `1.0.1` |
+| 条件 JSON 字段 | `1.0.4` |
+| `config[].role` 属性推导 | `1.0.8` |
+| 多登录方式、配置输入限制 | `1.1.0` |
+| 响应 URL 模板、删除凭证、30 天凭证缓存 | `1.1.1` |
+
+一个插件使用多项能力时，取表中的最高版本。程序里实际使用的字段仍须在 `requires` 中声明对应能力；`role` 与 `config[].input` 属于配置字段结构，由安装器按最低版本校验。
 
 ## 插件包与元信息
 
@@ -98,6 +116,8 @@ host.picora-plugin.zip
 | `mark` | 字符串 | 否 | 无图片图标时的文字标识，1–3 字符，默认 `P`，会转为大写 |
 | `color` | 字符串 | 否 | 标识颜色，格式为 `#RRGGBB`，默认 `#6377E8` |
 
+插件仓库构建时会从 ZIP 中提取 `icon`，单独生成在线图标缓存，客户端无需下载完整插件包即可在仓库列表展示图标。图标不能超过 128 KB；建议使用正方形 SVG 或透明 PNG。图标缺失或加载失败时回退到 `mark`。
+
 ## 程序入口与能力声明
 
 入口程序负责描述请求，名称、版本和作者等元信息由 `plugin.json` 提供。
@@ -125,6 +145,8 @@ host.picora-plugin.zip
 | `scoped-delete` | 绑定原配置及单张图片的删除操作 | `1.0.1` |
 | `conditional-json-fields` | 按文本配置选择前置 JSON 请求的字段；使用时必须声明 | `1.0.4` |
 | `auth-modes` | 同一图床的多种登录方式及各自的请求链 | `1.1.0` |
+| `response-url-template` | `response.urlTemplate` / `thumbnailTemplate` 用配置与响应值拼接链接 | `1.1.1` |
+| `delete-credentials` | `delete.credentials.steps` 复用前置请求与凭证缓存 | `1.1.1` |
 
 例如，需要前置认证和条件字段时，在程序根部设置 `"requires": ["prepare", "conditional-json-fields"]`。
 
@@ -142,6 +164,47 @@ host.picora-plugin.zip
 | `default` | 字符串、数字或布尔值 | 否 | 初始值；`toggle` 默认 `false` |
 | `options` | 字符串数组 | `select` 必填 | 可选值列表，不能为空 |
 | `role` | 字符串 | 否 | 字段语义，用于生成插件属性标签；未知值会被忽略 |
+| `input` | 对象 | 否 | 输入限制，仅支持 `text` / `secret` 字段；用于过滤字符并显示校验提示 |
+
+### 输入限制
+
+插件可按字段限制用户输入。`input.allow` 必须是单个字符集 `[...]`，客户端用 `FilteringTextInputFormatter.allow` 过滤字符，并在已有值不符合规则时显示提示。
+
+```json
+{
+  "key": "path",
+  "label": "目录",
+  "type": "text",
+  "input": {
+    "allow": "[A-Za-z0-9._/-]",
+    "message": "只能使用字母、数字、点、斜杠、下划线和连字符"
+  }
+}
+```
+
+| 参数 | 类型 | 必填 | 说明 |
+| --- | --- | --- | --- |
+| `allow` | 字符串 | 是 | 允许字符集，1–200 字符，必须写成 `[...]` 形式，例如 `[a-z0-9-]`；不支持量词或锚点 |
+| `message` | 字符串 | 否 | 校验失败提示，最长 80 字符；省略时显示通用提示 |
+
+常用字符集：
+
+| 场景 | `allow` |
+| --- | --- |
+| 数字 | `[0-9]` |
+| 字母、数字、下划线和连字符 | `[A-Za-z0-9_-]` |
+| 目录或对象前缀 | `[A-Za-z0-9._/-]` |
+| 十六进制色值 | `[0-9a-fA-F#]` |
+
+行为约定：
+
+- 输入时实时过滤，不合法字符不会进入输入框；粘贴的多余字符同样会被剔除。
+- 空值不触发格式错误，`required: true` 时由必填校验单独提示。
+- 校验在必填之后执行；旧配置或粘贴的已有值不合规时，保存会被阻止并在字段下方显示 `message`。
+- 只影响配置表单，不改变请求模板和 `${config.<key>}` 的取值方式。
+- 多个字段可以分别声明各自的规则，需与 `authModes[].config` 中的字段一致。
+
+该功能为可选项，无需声明 `requires` 能力；使用后请把登记文件的 `minAppVersion` 提到 `1.1.0`，否则旧客户端会在安装阶段因未知字段拒绝该插件。
 
 ## 多登录方式
 
@@ -237,6 +300,7 @@ host.picora-plugin.zip
 
 - 根级 `config` 与 `prepare` 对所有方式生效；方式的 `prepare` 可读取根级前置请求导出的变量。
 - 方式字段的 `key` 不能重复，也不能与根级字段或其他方式的字段重名。
+- 方式字段与根级字段使用同一套字段参数，同样支持 `role`、`input` 等可选配置。
 - 只能读取当前方式的字段和前置步骤；引用其他方式的数据会在安装阶段被拒绝。
 - 客户端保存配置时写入内部字段 `authMode` 记录所选方式，插件不得声明名为 `authMode` 的配置字段。
 - 只校验当前方式必填字段；未选方式的字段不会发送，也不会参与模板替换。
@@ -312,6 +376,7 @@ host.picora-plugin.zip
 | `maxRedirects` | 整数 | 仅 v2，最多允许的跳转次数，0–5，默认 `5` |
 | `errors` | 对象 | HTTP 状态码到错误提示的映射，例如 `{"401": "Token 无效"}`，最多 64 项 |
 | `refreshCredentials` | 对象 | 仅 v2 上传可用，见[受控刷新](#受控刷新) |
+| `credentials` | 对象 | 仅 v2 删除可用，`steps` 列出删除要复用的前置步骤，见[单张图片删除](#单张图片删除) |
 
 ### 请求体
 
@@ -402,6 +467,8 @@ host.picora-plugin.zip
 | `errorCode` | 全部，v2 | 响应中的错误码路径 |
 | `url` | 上传，必填 | 图片链接路径 |
 | `thumbnail` | 上传 | 缩略图链接路径 |
+| `urlTemplate` | 上传，v2 | 图片直链模板，在 `url` 取值后渲染；需 `response-url-template` |
+| `thumbnailTemplate` | 上传，v2 | 缩略图模板，在 `thumbnail` 取值后渲染；需同时声明 `thumbnail` |
 | `deleteKey` | 上传 | 单张图片的删除凭证路径，不能返回列表或对象 |
 | `deleteUrl` | 上传，v2 | 单张图片的删除 URL 路径 |
 | `exports` | 前置，v2 | 显式导出供后续请求使用的变量，见[响应导出](#响应导出) |
@@ -413,6 +480,22 @@ host.picora-plugin.zip
 | `equals` | 字符串、数字、布尔值或 `null` | 按原始类型比较，不做字符串或数字转换 |
 | `exists` | 布尔值 | `true` 要求路径对应值非 `null`；`false` 要求为空或不存在 |
 | `containsAny` | 字符串数组 | 匹配其中任一关键词，忽略大小写；1–8 项，每项 2–80 字符 |
+
+### 响应 URL 模板
+
+只返回文件名、对象键或哈希的图床，可用 `urlTemplate` 在解析出的值之后再拼一次。模板先取 `url` 路径，再渲染模板，最后仍按最终请求 URL 解析相对链接。
+
+```json
+{
+  "successStatuses": [200],
+  "url": "data.filename",
+  "urlTemplate": "${normalizeBaseUrl(config.cdnBase)}/${response.url}"
+}
+```
+
+模板可用 `${value}` 或 `${response.url}` 代表 `url` 刚解析出的值，用 `${response.<路径>}` 读取完整上传响应的其它字段，并可与 `${config.*}`、`${steps.*}` 组合。模板只能引用已声明的配置字段、前置导出与响应本身，不能读取 `file.*`、`upload.*` 或包内资源。
+
+`thumbnailTemplate` 用法相同，只能引用 `${value}` 与 `${response.*}`，且必须同时声明 `thumbnail` 路径。渲染结果为空或超长时停止上传，不写入记录。
 
 ### 重定向
 
@@ -465,6 +548,8 @@ host.picora-plugin.zip
 
 类型不符或前置请求业务失败时，停止上传，不缓存失败响应。
 
+用于公开 CDN 域名、用户名展示等非敏感值时，可声明 `"secret": false`，避免错误信息中的公开值被替换为 `***`。非 secret 值不能写入认证类请求头；认证请求头只能引用 secret 导出。
+
 ### 凭证缓存
 
 `cache` 可选；不声明时，每次上传都执行该前置请求。
@@ -473,11 +558,13 @@ host.picora-plugin.zip
 | --- | --- | --- |
 | `scope` | 字符串 | 仅支持 `configuration`，也是默认值 |
 | `ttlFrom` | 字符串 | 从响应 JSON 数值路径读取 TTL，单位为秒；与 `ttlSeconds` 二选一 |
-| `ttlSeconds` | 整数 | 固定 TTL，1–86400 秒；与 `ttlFrom` 二选一 |
+| `ttlSeconds` | 整数 | 固定 TTL，1–2592000 秒（30 天）；与 `ttlFrom` 二选一 |
 | `refreshBeforeSeconds` | 整数 | 提前刷新量，0–300 秒，默认 `30`；实际提前量不超过 TTL 一半 |
-| `maxTtlSeconds` | 整数 | TTL 上限，1–86400 秒，默认 `3600` |
+| `maxTtlSeconds` | 整数 | TTL 上限，1–2592000 秒，默认 `3600` |
 
 响应 TTL 为 `0` 时不缓存；负数或非数值报错。缓存只存于内存，按插件程序与资源、配置组、配置值及前序导出隔离。
+
+`1.1.1` 之前仅支持最长 86400 秒；使用更长 TTL 时请把 `minAppVersion` 提到 `1.1.1`，否则旧客户端会拒绝安装。
 
 并发上传合并同一凭证获取请求。修改配置，或安装、更新、停用、卸载插件时，会清空缓存。
 
@@ -509,10 +596,30 @@ host.picora-plugin.zip
 
 v2 删除由用户在图片详情中单独确认，或在已开启同步删除授权时从相册删除记录触发。单独删除云端图片会保留上传记录和本地文件；成功状态会保存，后续删除记录不再重复请求云端接口。
 
-- 模板使用 `${upload.deleteKey}` 或 `${upload.deleteUrl}`，也可读取 `${upload.url}`；不提供 `config`、`steps`、`file` 或 `assets`。
+- 模板使用 `${upload.deleteKey}` 或 `${upload.deleteUrl}`，也可读取 `${upload.url}`；默认不提供 `config`、`steps`、`file` 或 `assets`。
 - 上传记录须匹配插件、原配置组及配置修订；配置修改后停止删除，网络端点仍依据原配置校验。
 - 缺失删除凭证或原配置时停止并保留记录，不使用其它配置作为后备。
 - 插件不接收相册列表、目录或其它图床凭证；删除须同时通过 HTTP 与业务判断。
+
+需要登录态才能删除的接口，在删除请求里用 `credentials.steps` 复用前置请求：
+
+```json
+{
+  "method": "DELETE",
+  "url": "${normalizeBaseUrl(config.baseUrl)}/image/delete",
+  "headers": {"Authorization": "Bearer ${steps.login.token}"},
+  "body": {"type": "json", "fields": {"files": ["${upload.deleteKey}"]}},
+  "credentials": {"steps": ["login"]}
+}
+```
+
+| 参数 | 类型 | 功能与约束 |
+| --- | --- | --- |
+| `credentials.steps` | 字符串数组 | 1–4 个前置步骤 ID，须在 `prepare` 或当前登录方式中定义；需 `delete-credentials` |
+
+声明后，删除可读取 `${config.*}` 与 `${steps.*}`，但仅限列出的步骤。删除按声明顺序执行这些步骤，复用与上传相同的凭证缓存；缓存缺失或过期时重新登录。未列出的步骤变量在安装阶段即被拒绝。前置步骤之间存在依赖时，须把被依赖的步骤一并列出。
+
+不写 `credentials` 时保持原有规则：删除请求不得读取 `config`、`steps`、`file` 或 `assets`。
 
 ## 模板与资源
 
@@ -522,6 +629,7 @@ v2 删除由用户在图片详情中单独确认，或在已开启同步删除�
 | `${steps.auth.token}` | 前序步骤显式导出的值，v2 |
 | `${file.name}`、`${file.mime}`、`${file.bytes}`、`${file.base64}` | 选中图片的文件名、MIME 类型、字节或 Base64；`${file.path}` 仅 v1 可用 |
 | `${upload.url}`、`${upload.deleteKey}`、`${upload.deleteUrl}` | 单张上传记录，供删除请求使用 |
+| `${value}`、`${response.url}`、`${response.data.filename}` | 响应 URL 模板中刚解析出的值与完整上传响应，仅 `urlTemplate` / `thumbnailTemplate` 可用 |
 | `${uuid}`、`${time.millis}`、`${time.unix}` | UUID、毫秒时间戳、秒时间戳 |
 | `${base64(file.bytes)}`、`${sha256(file.bytes)}` | Base64 编码、SHA-256 摘要 |
 | `${hmacSha256(config.secret,file.bytes)}` | HMAC-SHA256 |
@@ -560,6 +668,10 @@ v2 删除由用户在图片详情中单独确认，或在已开启同步删除�
 插件不能执行系统命令、枚举文件、读取其它配置组或直接删除本地文件。诊断记录插件、配置组、步骤、HTTP 状态及失败类型，不写入响应正文、请求头或凭证。
 
 网络权限限制请求目标，但不能证明服务端接口没有破坏性副作用。插件仍能使用交给它的当前配置凭证；应审核来源，使用仅上传或单对象权限的凭证，不向第三方插件提供管理员密钥。ZIP 摘要用于完整性检查，不是作者身份签名；同 ID 更新也应核对来源。
+
+凭证缓存按插件 ID、程序版本、程序与资源摘要、配置组及配置值共同隔离。不同插件即使使用相同的配置组 ID、前置步骤名或导出名，也不会复用彼此的凭证；更新插件、修改配置或清空缓存后，旧凭证立即失效。请求只携带当前插件当前操作声明的凭证。
+
+`response.exports[].secret` 默认为 `true`。当导出值只用于拼接公开地址时可设为 `false`，但非 secret 导出不得出现在 `Authorization`、`Cookie`、`Token`、`API-Key` 等认证类请求头中；这类用途必须保留 `secret: true`。模板只能读取当前插件已声明的配置字段、当前操作可见的前置导出和响应路径，不能跨插件或跨配置组取变量。
 
 ### 目录审核边界
 

@@ -22,7 +22,10 @@
       "sha256": "abed3484424a6241e2ddf63a15d9745db1509a7c8577f3014b8953fc943a75b5",
       "size": 5756,
       "downloadUrl": "https://github.com/Alnitak44/easyimages/releases/download/v1.1.1/easyimages2-1.1.1.picora-plugin.zip",
-      "repositoryId": 1454125222
+      "repositoryId": 1454125222,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/0f20389a0c6ae105339ed16c143971d561bbe857a4c9dee24a8a08c827110e24.svg",
+      "iconSha256": "0f20389a0c6ae105339ed16c143971d561bbe857a4c9dee24a8a08c827110e24",
+      "iconSize": 584
     },
     {
       "id": "io.github.alnitak44.imgloc",
@@ -41,7 +44,10 @@
       "sha256": "c7604515811a7cbc2500d7eb2ab46b8653426b91e534634575d39c892d5b0fa2",
       "size": 17056,
       "downloadUrl": "https://github.com/Alnitak44/imgloc/releases/download/v1.1.2/imgloc-1.1.2.picora-plugin.zip",
-      "repositoryId": 1414420666
+      "repositoryId": 1414420666,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/882db7a562ac79048b3879553d549da05d814dab7d7022c1224e8d696c692c07.png",
+      "iconSha256": "882db7a562ac79048b3879553d549da05d814dab7d7022c1224e8d696c692c07",
+      "iconSize": 14408
     },
     {
       "id": "io.github.alnitak44.telegraph-image",
@@ -62,7 +68,10 @@
       "sha256": "0ff48c36f02c716de4684f93dfd747d1168c3e8dfd15d6f3c91de4867779dfc0",
       "size": 3783,
       "downloadUrl": "https://github.com/Alnitak44/telegraph-image-host/releases/download/v1.1.5/telegraph-image-1.1.5.picora-plugin.zip",
-      "repositoryId": 1414987522
+      "repositoryId": 1414987522,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/15984f955a2061b2d4c4b705eddcac0c129637979fe97b4dae99735b973c2dc8.svg",
+      "iconSha256": "15984f955a2061b2d4c4b705eddcac0c129637979fe97b4dae99735b973c2dc8",
+      "iconSize": 305
     },
     {
       "id": "io.github.ruzmarin.picora.imgbb",
@@ -83,7 +92,10 @@
       "sha256": "ed3ffa4605c910b860d1468e881763a2812c14011eaa7c9aa392fd27553c7c8f",
       "size": 3151,
       "downloadUrl": "https://github.com/Alnitak44/imgbb/releases/download/v1.0.2/imgbb-1.0.2.picora-plugin.zip",
-      "repositoryId": 1413901024
+      "repositoryId": 1413901024,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/119e149fc88aa7b6c1757f302bc6e64e714481e3b61dcfc1c1ab7ad3fc98e088.svg",
+      "iconSha256": "119e149fc88aa7b6c1757f302bc6e64e714481e3b61dcfc1c1ab7ad3fc98e088",
+      "iconSize": 433
     },
     {
       "id": "io.github.alnitak44.picora.picui",
@@ -102,7 +114,10 @@
       "sha256": "8f56400b0d2ac4cab2af3f980bf440b8e05e931206a99c8e1c1768dade90879f",
       "size": 15083,
       "downloadUrl": "https://github.com/Alnitak44/picui/releases/download/v1.0.2/picui-1.0.2.picora-plugin.zip",
-      "repositoryId": 1458607854
+      "repositoryId": 1458607854,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/9a20dbd6fdab437725d82b625639959e2de7157d2e6897d28aa8f464bde010af.png",
+      "iconSha256": "9a20dbd6fdab437725d82b625639959e2de7157d2e6897d28aa8f464bde010af",
+      "iconSize": 11898
     },
     {
       "id": "io.github.alnitak44.picora.xiadeng",
@@ -123,7 +138,10 @@
       "sha256": "ef52d9b5439a91b46a6a1eb5f11bd7fd4301b919a3ea82406d0e2581ced1d935",
       "size": 5454,
       "downloadUrl": "https://github.com/Alnitak44/xiadeng/releases/download/v1.1.1/xiadeng-1.1.1.picora-plugin.zip",
-      "repositoryId": 1458607908
+      "repositoryId": 1458607908,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/5994c945081245f0f8d4777fa9bc8c93e0397503209b80c7a2e6734518da7759.svg",
+      "iconSha256": "5994c945081245f0f8d4777fa9bc8c93e0397503209b80c7a2e6734518da7759",
+      "iconSize": 584
     },
     {
       "id": "io.github.alnitak44.picora.superbed",
@@ -145,7 +163,10 @@
       "sha256": "f566a8df845a1b3b199b76d12cf9fdb7a43d72dbc2efeeaf4f4c0a640ccbf35a",
       "size": 17683,
       "downloadUrl": "https://github.com/Alnitak44/superbed/releases/download/v1.0.1/superbed-1.0.1.picora-plugin.zip",
-      "repositoryId": 1470360265
+      "repositoryId": 1470360265,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/6f2327793594154e0fb1550e9de040dfb2ffb1daa292b871e775d8f0eae311a9.png",
+      "iconSha256": "6f2327793594154e0fb1550e9de040dfb2ffb1daa292b871e775d8f0eae311a9",
+      "iconSize": 13364
     },
     {
       "id": "io.github.alnitak44.picmo",
@@ -167,7 +188,10 @@
       "sha256": "806350912d471215ad063592c6e9f60365eb7e842ffddcbcdf92d55cc9cbb39b",
       "size": 4669,
       "downloadUrl": "https://github.com/Alnitak44/picmo/releases/download/v1.1.1/picmo-1.1.1.picora-plugin.zip",
-      "repositoryId": 1474570505
+      "repositoryId": 1474570505,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/8baab88c89564fd83c9b77c6bc08b6764d3295c3cad37fe925b3f2aaf63ed1b7.svg",
+      "iconSha256": "8baab88c89564fd83c9b77c6bc08b6764d3295c3cad37fe925b3f2aaf63ed1b7",
+      "iconSize": 794
     },
     {
       "id": "io.github.alnitak44.picora.remit-ee",
@@ -186,7 +210,10 @@
       "sha256": "636b2047012553f75ce23df6c76268cf08b0d837d0e7deec8c49c6ecc248aa9f",
       "size": 5072,
       "downloadUrl": "https://github.com/Alnitak44/remit-ee/releases/download/v1.0.2/remit-ee-1.0.2.picora-plugin.zip",
-      "repositoryId": 1485861509
+      "repositoryId": 1485861509,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/f0d2e3e63402f4de85b3b2deb0a49ad1386ee03c6babb9080e7ea8ed10bdb49d.svg",
+      "iconSha256": "f0d2e3e63402f4de85b3b2deb0a49ad1386ee03c6babb9080e7ea8ed10bdb49d",
+      "iconSize": 809
     },
     {
       "id": "io.github.alnitak44.picora.tutu-to",
@@ -207,7 +234,10 @@
       "sha256": "5211a50fd5c4b42a457b58048469faff2e98e8f72e1d976494c0319cf5d1dba0",
       "size": 5400,
       "downloadUrl": "https://github.com/Alnitak44/tutu-to/releases/download/v2.0.2/tutu-to-2.0.2.picora-plugin.zip",
-      "repositoryId": 1485861619
+      "repositoryId": 1485861619,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/c380c7644b9ae51ee88f735801b58ec7513c764898f2cb4b98599a22e9dceace.svg",
+      "iconSha256": "c380c7644b9ae51ee88f735801b58ec7513c764898f2cb4b98599a22e9dceace",
+      "iconSize": 877
     },
     {
       "id": "io.github.alnitak44.picora.jsimages",
@@ -229,7 +259,10 @@
       "sha256": "a80fb051cb53fbdd6e223335b919622796fe5c3f75045c48f5ae7035b689e2ab",
       "size": 4750,
       "downloadUrl": "https://github.com/Alnitak44/jsimages/releases/download/v1.0.0-beta.2/jsimages-1.0.0-beta.2.picora-plugin.zip",
-      "repositoryId": 1495233729
+      "repositoryId": 1495233729,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/b6f56b3311efb87582efbadb7c00280f37d6572e8ec8bb2630309f9118bdd7ba.svg",
+      "iconSha256": "b6f56b3311efb87582efbadb7c00280f37d6572e8ec8bb2630309f9118bdd7ba",
+      "iconSize": 699
     },
     {
       "id": "io.github.alnitak44.picora.oneimg",
@@ -252,7 +285,10 @@
       "sha256": "53749e238d8e374c823270429c63c07a30277cc3887d47e92cab8fafb0434b72",
       "size": 5939,
       "downloadUrl": "https://github.com/Alnitak44/oneimg/releases/download/v1.0.0-beta.2/oneimg-1.0.0-beta.2.picora-plugin.zip",
-      "repositoryId": 1495263248
+      "repositoryId": 1495263248,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/02758e03d7e01e0a4bcc70d083ae5625641fa789452e6fe8ac5a7eaca7b863b0.svg",
+      "iconSha256": "02758e03d7e01e0a4bcc70d083ae5625641fa789452e6fe8ac5a7eaca7b863b0",
+      "iconSize": 296
     },
     {
       "id": "io.github.alnitak44.picora.buling",
@@ -275,7 +311,10 @@
       "sha256": "96d4878d7b109194c9f00e8dfa6df9f536e6bd53e5047b21a6e4b955088b4656",
       "size": 3954,
       "downloadUrl": "https://github.com/Alnitak44/buling/releases/download/v1.1.1/buling-1.1.1.picora-plugin.zip",
-      "repositoryId": 1496386224
+      "repositoryId": 1496386224,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/a2861d983beb90eb974008b1b1c8134765910b28cd0daca728b26a04ebc6d7ff.svg",
+      "iconSha256": "a2861d983beb90eb974008b1b1c8134765910b28cd0daca728b26a04ebc6d7ff",
+      "iconSize": 794
     },
     {
       "id": "io.github.enddream-zm.picora.beeimg",
@@ -296,7 +335,10 @@
       "sha256": "82925026556579b2b8b11fc37fa24ce8be9afd2e41d8446789c55269dd310fa5",
       "size": 4088,
       "downloadUrl": "https://github.com/ENDDREAM-ZM/picora-plugin-beeimg/releases/download/1.1.0/beeimg-1.1.0.picora-plugin.zip",
-      "repositoryId": 1469836945
+      "repositoryId": 1469836945,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/662f1d5fb7c0639067f2afd4853a337225724089cc880172e66841be3073ec3c.svg",
+      "iconSha256": "662f1d5fb7c0639067f2afd4853a337225724089cc880172e66841be3073ec3c",
+      "iconSize": 602
     },
     {
       "id": "io.github.nmotp.picora.cfimgbed",
@@ -318,7 +360,10 @@
       "sha256": "f9c4c96b2c122cef3b83b0286b369cf4681d103ed49417e4b75c78ef96217664",
       "size": 5921,
       "downloadUrl": "https://github.com/NMOTP/picora-plugin-cfimgbed/releases/download/v1.1.1/cfimgbed-1.1.1.picora-plugin.zip",
-      "repositoryId": 1456672030
+      "repositoryId": 1456672030,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/bb05c0768d889ac0430afbbf84aae163031f051ceb67f612772ebc053beee781.svg",
+      "iconSha256": "bb05c0768d889ac0430afbbf84aae163031f051ceb67f612772ebc053beee781",
+      "iconSize": 593
     }
   ]
 }

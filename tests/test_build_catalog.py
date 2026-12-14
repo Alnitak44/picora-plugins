@@ -1,4 +1,5 @@
 import io
+import hashlib
 import json
 import tempfile
 import unittest
@@ -33,7 +34,15 @@ REGISTRATION = {
 }
 
 
-def package(version="1.0.0", network=None, metadata_changes=None, readme="# Demo", program_changes=None):
+def package(
+    version="1.0.0",
+    network=None,
+    metadata_changes=None,
+    readme="# Demo",
+    program_changes=None,
+    icon=None,
+    icon_path="assets/icon.svg",
+):
     metadata = {
         "packageVersion": 1,
         "runtime": "http-v2",
@@ -47,6 +56,8 @@ def package(version="1.0.0", network=None, metadata_changes=None, readme="# Demo
         "mark": "DE",
         **(metadata_changes or {}),
     }
+    if icon is not None:
+        metadata["icon"] = icon_path
     program = {
         "schemaVersion": 2,
         "permissions": {
@@ -62,6 +73,8 @@ def package(version="1.0.0", network=None, metadata_changes=None, readme="# Demo
         archive.writestr("plugin.json", json.dumps(metadata))
         archive.writestr("uploader.json", json.dumps(program))
         archive.writestr("readme.md", readme)
+        if icon is not None:
+            archive.writestr(icon_path, icon)
     return output.getvalue()
 
 
@@ -108,6 +121,44 @@ class DeletedRepositoryGitHub:
 
 
 class CatalogBuilderTests(unittest.TestCase):
+    def test_catalog_extracts_bounded_plugin_icon(self):
+        icon = b'<svg xmlns="http://www.w3.org/2000/svg"></svg>'
+        icons = {}
+        sink = []
+        entry = parse_package(
+            package(icon=icon),
+            REGISTRATION,
+            icon_sink=sink,
+        )
+        self.assertNotIn("iconUrl", entry)
+        self.assertEqual(sink, [("svg", icon)])
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+            path = Path(temp) / f"{PLUGIN_ID}.json"
+            path.write_text(json.dumps(REGISTRATION), encoding="utf-8")
+            github = FakeGitHub(["1.0.0"])
+            github.assets[
+                github.release_list[0]["assets"][0]["browser_download_url"]
+            ] = package(icon=icon)
+            catalog = build(Path(temp), github, icon_files=icons)
+        entry = catalog["plugins"][0]
+        digest = hashlib.sha256(icon).hexdigest()
+        self.assertEqual(entry["iconSha256"], digest)
+        self.assertEqual(entry["iconSize"], len(icon))
+        self.assertTrue(entry["iconUrl"].endswith(f"/icons/{digest}.svg"))
+        self.assertEqual(icons[f"{digest}.svg"], icon)
+
+    def test_catalog_rejects_invalid_or_oversized_icons(self):
+        for data in [
+            package(icon=b""),
+            package(icon=b"x" * (128 * 1024 + 1)),
+            package(icon=b"x", icon_path="assets/icon.txt"),
+            package(metadata_changes={"icon": "assets/missing.svg"}),
+        ]:
+            with self.subTest(size=len(data)):
+                with self.assertRaisesRegex(ValueError, "icon|图标"):
+                    parse_package(data, REGISTRATION)
+
     def test_invalid_marks_cannot_be_replaced_by_catalog_fallback(self):
         for mark in ["SBac", "", "   ", "  SBac  ", "ßß", "😀😀", 123, True, []]:
             with self.subTest(mark=mark):
