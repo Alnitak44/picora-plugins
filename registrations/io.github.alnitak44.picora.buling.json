@@ -1,0 +1,12 @@
+{
+  "id": "io.github.alnitak44.picora.buling",
+  "releaseRepository": "Alnitak44/picora-plugin-buling",
+  "assetPrefix": "buling-",
+  "minAppVersion": "1.1.1",
+  "approvedPermissions": {
+    "network": ["config.baseUrl"],
+    "readSelectedFile": true,
+    "allowInsecureHttp": false,
+    "deleteUploadedFile": true
+  }
+}
