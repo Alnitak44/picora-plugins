@@ -1,6 +1,6 @@
 {
   "id": "io.github.alnitak44.picora.picui",
-  "releaseRepository": "Alnitak44/picora-plugin-picui",
+  "releaseRepository": "Alnitak44/picui",
   "minAppVersion": "1.0.1",
   "approvedPermissions": {
     "network": ["picui.cn"],

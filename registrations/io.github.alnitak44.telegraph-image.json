@@ -1,6 +1,6 @@
 {
   "id": "io.github.alnitak44.telegraph-image",
-  "releaseRepository": "Alnitak44/picora-plugin-telegraph-image",
+  "releaseRepository": "Alnitak44/telegraph-image-host",
   "minAppVersion": "1.0.8",
   "example": true,
   "approvedPermissions": {

@@ -1,6 +1,6 @@
 {
   "id": "io.github.alnitak44.picora.jsimages",
-  "releaseRepository": "Alnitak44/picora-plugin-jsimages",
+  "releaseRepository": "Alnitak44/jsimages",
   "assetPrefix": "jsimages-",
   "minAppVersion": "1.1.0",
   "approvedPermissions": {

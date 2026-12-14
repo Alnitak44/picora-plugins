@@ -1,6 +1,6 @@
 {
   "id": "io.github.alnitak44.picora.remit-ee",
-  "releaseRepository": "Alnitak44/picora-plugin-remit-ee",
+  "releaseRepository": "Alnitak44/remit-ee",
   "assetPrefix": "remit-ee-",
   "minAppVersion": "1.0.8",
   "approvedPermissions": {

@@ -1,6 +1,6 @@
 {
   "id": "io.github.ruzmarin.picora.imgbb",
-  "releaseRepository": "ruzmariN/picora-plugin-imgbb",
+  "releaseRepository": "Alnitak44/imgbb",
   "minAppVersion": "1.0.8",
   "approvedPermissions": {
     "network": ["api.imgbb.com"],

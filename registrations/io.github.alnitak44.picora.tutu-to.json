@@ -1,6 +1,6 @@
 {
   "id": "io.github.alnitak44.picora.tutu-to",
-  "releaseRepository": "Alnitak44/picora-plugin-tutu-to",
+  "releaseRepository": "Alnitak44/tutu-to",
   "assetPrefix": "tutu-to-",
   "minAppVersion": "1.1.0",
   "approvedPermissions": {

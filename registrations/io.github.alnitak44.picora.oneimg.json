@@ -1,6 +1,6 @@
 {
   "id": "io.github.alnitak44.picora.oneimg",
-  "releaseRepository": "alnitak44/picora-plugin-oneimg",
+  "releaseRepository": "Alnitak44/oneimg",
   "assetPrefix": "oneimg-",
   "minAppVersion": "1.0.8",
   "approvedPermissions": {

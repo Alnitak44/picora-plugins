@@ -296,6 +296,7 @@ def parse_package(
     emit_warnings=True,
     check_mark=True,
     canonical_repository=None,
+    repository_redirect=None,
 ):
     if len(data) > MAX_ZIP:
         fail("ZIP exceeds 10 MB")
@@ -381,12 +382,26 @@ def parse_package(
     allowed_paths = {f"/{registration['releaseRepository']}".casefold()}
     if canonical_repository:
         allowed_paths.add(f"/{canonical_repository}".casefold())
-    if parsed_repo.path.rstrip("/").casefold() not in allowed_paths:
-        fail(
-            f"{registration['id']}: plugin.json 的 repository={repository}，"
-            f"但登记文件 releaseRepository={registration['releaseRepository']}；"
-            f"请将 repository 改为 https://github.com/{registration['releaseRepository']}"
-        )
+    declared_path = parsed_repo.path.rstrip("/").casefold()
+    if declared_path not in allowed_paths:
+        # 仓库改名后，旧 Release 里的 repository 仍指向旧地址；只要 GitHub 把它重定向到
+        # 同一个仓库，就说明是同一份源码，接受并提示作者下次发版时更新。
+        redirected = None
+        if repository_redirect is not None and parsed_repo.path.count("/") == 2:
+            redirected = repository_redirect(parsed_repo.path.strip("/"))
+        if redirected and f"/{redirected}".casefold() in allowed_paths:
+            if emit_warnings:
+                warn(
+                    f"{registration['id']}: plugin.json 的 repository={repository} 已重定向到 "
+                    f"https://github.com/{redirected}；建议下次发版时更新为 "
+                    f"https://github.com/{registration['releaseRepository']}"
+                )
+        else:
+            fail(
+                f"{registration['id']}: plugin.json 的 repository={repository}，"
+                f"但登记文件 releaseRepository={registration['releaseRepository']}；"
+                f"请将 repository 改为 https://github.com/{registration['releaseRepository']}"
+            )
     mark = metadata.get("mark")
     if mark is None:
         mark = "P"
@@ -462,6 +477,20 @@ class GitHub:
         """Confirm with a second endpoint that a 404 really means the repo is gone."""
         return self.repo_info(repository) is not None
 
+    def canonical_path(self, repository):
+        """Resolve owner/name through GitHub's rename redirect; None if it is gone."""
+        cache = getattr(self, "_canonical_cache", None)
+        if cache is None:
+            cache = self._canonical_cache = {}
+        key = repository.casefold()
+        if key not in cache:
+            try:
+                info = self.repo_info(repository)
+            except urllib.error.HTTPError:
+                info = None
+            cache[key] = info["full_name"] if info else None
+        return cache[key]
+
 
 def build(registrations, github, retired=None, bindings=None):
     if retired is None:
@@ -470,6 +499,7 @@ def build(registrations, github, retired=None, bindings=None):
         bindings = {}
     entries = []
     seen_ids = set()
+    repository_redirect = getattr(github, "canonical_path", None)
     if not registrations.is_dir():
         fail("registrations directory is missing")
     paths = sorted(registrations.glob("*.json"))
@@ -542,6 +572,7 @@ def build(registrations, github, retired=None, bindings=None):
                         data, registration, check_permissions=False,
                         observed_ids=observed_ids, emit_warnings=False, check_mark=False,
                         canonical_repository=canonical,
+                        repository_redirect=repository_redirect,
                     )
                 except (ValueError, zipfile.BadZipFile) as error:
                     fail(f"{registration['id']}: Release 附件 {name} 校验失败：{error}")
@@ -575,7 +606,12 @@ def build(registrations, github, retired=None, bindings=None):
                 f"{registration['id']}: Release 附件 {latest_name} 命名不规范，但 ZIP 校验通过，已自动收录；"
                 f"以后建议使用以 {PACKAGE_SUFFIX} 结尾的文件名"
             )
-        validated = parse_package(latest_data, registration, canonical_repository=canonical)
+        validated = parse_package(
+            latest_data,
+            registration,
+            canonical_repository=canonical,
+            repository_redirect=repository_redirect,
+        )
         validated["downloadUrl"] = latest["downloadUrl"]
         validated["repositoryId"] = repository_id
         if "*" in registration["approvedPermissions"]["network"]:

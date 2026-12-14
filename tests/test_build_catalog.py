@@ -636,6 +636,56 @@ class CatalogBuilderTests(unittest.TestCase):
         self.assertEqual(catalog["plugins"][0]["repositoryId"], 7)
         self.assertIn("已改名", warnings.getvalue())
 
+    def test_renamed_repository_accepts_old_zip_repository_url(self):
+        canonical = "example/renamed"
+        url = f"https://github.com/{canonical}/releases/download/v1.0.0/demo-1.0.0.picora-plugin.zip"
+        data = package(metadata_changes={"repository": f"https://github.com/{REPOSITORY}"})
+
+        class RenamedGitHub:
+            def repo_info(self, repository):
+                assert repository == canonical
+                return {"id": 7, "full_name": canonical}
+
+            def canonical_path(self, repository):
+                return canonical if repository == REPOSITORY else None
+
+            def releases(self, repository):
+                return [
+                    {
+                        "draft": False,
+                        "prerelease": False,
+                        "assets": [
+                            {"name": "demo-1.0.0.picora-plugin.zip", "browser_download_url": url}
+                        ],
+                    }
+                ]
+
+            def asset(self, target):
+                assert target == url
+                return data
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+            path = Path(temp) / f"{PLUGIN_ID}.json"
+            path.write_text(
+                json.dumps({**REGISTRATION, "releaseRepository": canonical}), encoding="utf-8"
+            )
+            with redirect_stderr(io.StringIO()) as warnings:
+                catalog = build(Path(temp), RenamedGitHub(), [], {PLUGIN_ID: 7})
+        self.assertEqual(catalog["plugins"][0]["version"], "1.0.0")
+        self.assertIn("重定向", warnings.getvalue())
+
+        class NoRedirectGitHub(RenamedGitHub):
+            def canonical_path(self, repository):
+                return None
+
+        with tempfile.TemporaryDirectory(dir=Path(__file__).parent) as temp:
+            path = Path(temp) / f"{PLUGIN_ID}.json"
+            path.write_text(
+                json.dumps({**REGISTRATION, "releaseRepository": canonical}), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "repository"):
+                build(Path(temp), NoRedirectGitHub(), [], {PLUGIN_ID: 7})
+
     def test_first_time_binding_requires_a_matching_repository_name(self):
         class RenamedGitHub:
             def repo_info(self, repository):
