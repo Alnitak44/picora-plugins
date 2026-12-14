@@ -7,14 +7,14 @@
 <!-- catalog:start -->
 | 插件 | 作者 | 版本 | 说明 |
 | --- | --- | --- | --- |
+| [虾蹬公益图床](https://github.com/Alnitak44/xiadeng) | Alnitak44 | 1.1.2 | 连接 ai01.teleapi.top 虾蹬公益图床，使用 Linux DO 登录后的会话 Cookie 上传。 |
+| [Picmo 图床](https://github.com/Alnitak44/picmo) | Alnitak44 | 1.1.2 | Picmo 图床（picmo.cn）适配：可选游客上传（图片保留 1 小时）或 API Token 登录上传（长期保存）。 |
 | [简单图床](https://github.com/Alnitak44/easyimages) | Alnitak44 & DeepSeek | 1.1.1 | 连接 EasyImages2.0 自建简单图床，用 API Token 上传，支持单张图片云端删除。 |
 | [ImgLoc 图床](https://github.com/Alnitak44/imgloc) | Alnitak44 | 1.1.2 | ImgLoc 图片上传，自动获取刷新上传凭证。 |
 | [Telegraph-Image](https://github.com/Alnitak44/telegraph-image-host) | Alnitak44 | 1.1.5 | 连接 cf-pages/Telegraph-Image 自建图床 |
 | [ImgBB 图床](https://github.com/Alnitak44/imgbb) | 迷迭香 | 1.0.2 | 使用 ImgBB API Key 上传图片并获取直链。 |
 | [PICUI 图床](https://github.com/Alnitak44/picui) | Alnitak44 | 1.0.2 | 支持游客上传，也可使用个人 Token 上传到 PICUI 账户。 |
-| [虾蹬公益图床](https://github.com/Alnitak44/xiadeng) | Alnitak44 & DeepSeek | 1.1.1 | 连接 ai01.teleapi.top 虾蹬公益图床，使用 Linux DO 登录后的会话 Cookie 上传。 |
 | [聚合图床](https://github.com/Alnitak44/superbed) | Alnitak44 | 1.0.1 | 聚合图床（Superbed）上传：新建配置时可选 API Key 或账号密码登录两种鉴权方式。 |
-| [Picmo 图床](https://github.com/Alnitak44/picmo) | Alnitak44 & DeepSeek | 1.1.1 | Picmo 图床（picmo.cn）适配：可选游客上传（图片保留 1 小时）或 API Token 登录上传（长期保存）。 |
 | [Remit.ee 图床](https://github.com/Alnitak44/remit-ee) | Alnitak44 | 1.0.2 | Remit.ee 免费图床（img.remit.ee）适配：无需注册，单文件最大 20MB，支持图片、PDF 与视频。 |
 | [兔兔图床 tutu.to](https://github.com/Alnitak44/tutu-to) | Alnitak44 | 2.0.2 | 兔兔图床（tutu.to）：游客免登录上传，或填 API Key 走官方 API v2 长期保存。需 Picora 1.1.0+。 |
 | [JSimages 图床](https://github.com/Alnitak44/jsimages) | Alnitak44 | 1.0.0-beta.2 | 连接自建的 JSimages（Cloudflare R2 图床）服务，支持无需认证与账号密码两种上传方式。 |

@@ -2,6 +2,55 @@
   "schemaVersion": 1,
   "plugins": [
     {
+      "id": "io.github.alnitak44.picora.xiadeng",
+      "name": "虾蹬公益图床",
+      "description": "连接 ai01.teleapi.top 虾蹬公益图床，使用 Linux DO 登录后的会话 Cookie 上传。",
+      "author": "Alnitak44",
+      "repository": "https://github.com/Alnitak44/xiadeng",
+      "version": "1.1.2",
+      "runtime": "http-v2",
+      "packageVersion": 1,
+      "minAppVersion": "1.0.8",
+      "mark": "XD",
+      "tags": [
+        "token"
+      ],
+      "requiresAuth": true,
+      "example": false,
+      "sha256": "7c3105b65718c914f519bfe3a2f86b4b3e58dc7718022d72e8a0dbc8bc8e4d23",
+      "size": 5603,
+      "downloadUrl": "https://github.com/Alnitak44/xiadeng/releases/download/v1.1.2/xiadeng-1.1.2.picora-plugin.zip",
+      "repositoryId": 1458607908,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/5994c945081245f0f8d4777fa9bc8c93e0397503209b80c7a2e6734518da7759.svg",
+      "iconSha256": "5994c945081245f0f8d4777fa9bc8c93e0397503209b80c7a2e6734518da7759",
+      "iconSize": 584
+    },
+    {
+      "id": "io.github.alnitak44.picmo",
+      "name": "Picmo 图床",
+      "description": "Picmo 图床（picmo.cn）适配：可选游客上传（图片保留 1 小时）或 API Token 登录上传（长期保存）。",
+      "author": "Alnitak44",
+      "repository": "https://github.com/Alnitak44/picmo",
+      "version": "1.1.2",
+      "runtime": "http-v2",
+      "packageVersion": 1,
+      "minAppVersion": "1.1.0",
+      "mark": "PM",
+      "tags": [
+        "token",
+        "custom-url"
+      ],
+      "requiresAuth": true,
+      "example": false,
+      "sha256": "54ca4b4dc64b56a0f36f1b21354c9711b842c74de0845b7669aa0160eb74f317",
+      "size": 4764,
+      "downloadUrl": "https://github.com/Alnitak44/picmo/releases/download/v1.1.2/picmo-1.1.2.picora-plugin.zip",
+      "repositoryId": 1474570505,
+      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/8baab88c89564fd83c9b77c6bc08b6764d3295c3cad37fe925b3f2aaf63ed1b7.svg",
+      "iconSha256": "8baab88c89564fd83c9b77c6bc08b6764d3295c3cad37fe925b3f2aaf63ed1b7",
+      "iconSize": 794
+    },
+    {
       "id": "io.github.alnitak44.picora.easyimages2",
       "name": "简单图床",
       "description": "连接 EasyImages2.0 自建简单图床，用 API Token 上传，支持单张图片云端删除。",
@@ -120,30 +169,6 @@
       "iconSize": 11898
     },
     {
-      "id": "io.github.alnitak44.picora.xiadeng",
-      "name": "虾蹬公益图床",
-      "description": "连接 ai01.teleapi.top 虾蹬公益图床，使用 Linux DO 登录后的会话 Cookie 上传。",
-      "author": "Alnitak44 & DeepSeek",
-      "repository": "https://github.com/Alnitak44/xiadeng",
-      "version": "1.1.1",
-      "runtime": "http-v2",
-      "packageVersion": 1,
-      "minAppVersion": "1.0.8",
-      "mark": "XD",
-      "tags": [
-        "token"
-      ],
-      "requiresAuth": true,
-      "example": false,
-      "sha256": "ef52d9b5439a91b46a6a1eb5f11bd7fd4301b919a3ea82406d0e2581ced1d935",
-      "size": 5454,
-      "downloadUrl": "https://github.com/Alnitak44/xiadeng/releases/download/v1.1.1/xiadeng-1.1.1.picora-plugin.zip",
-      "repositoryId": 1458607908,
-      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/5994c945081245f0f8d4777fa9bc8c93e0397503209b80c7a2e6734518da7759.svg",
-      "iconSha256": "5994c945081245f0f8d4777fa9bc8c93e0397503209b80c7a2e6734518da7759",
-      "iconSize": 584
-    },
-    {
       "id": "io.github.alnitak44.picora.superbed",
       "name": "聚合图床",
       "description": "聚合图床（Superbed）上传：新建配置时可选 API Key 或账号密码登录两种鉴权方式。",
@@ -167,31 +192,6 @@
       "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/6f2327793594154e0fb1550e9de040dfb2ffb1daa292b871e775d8f0eae311a9.png",
       "iconSha256": "6f2327793594154e0fb1550e9de040dfb2ffb1daa292b871e775d8f0eae311a9",
       "iconSize": 13364
-    },
-    {
-      "id": "io.github.alnitak44.picmo",
-      "name": "Picmo 图床",
-      "description": "Picmo 图床（picmo.cn）适配：可选游客上传（图片保留 1 小时）或 API Token 登录上传（长期保存）。",
-      "author": "Alnitak44 & DeepSeek",
-      "repository": "https://github.com/Alnitak44/picmo",
-      "version": "1.1.1",
-      "runtime": "http-v2",
-      "packageVersion": 1,
-      "minAppVersion": "1.1.0",
-      "mark": "PM",
-      "tags": [
-        "token",
-        "custom-url"
-      ],
-      "requiresAuth": true,
-      "example": false,
-      "sha256": "806350912d471215ad063592c6e9f60365eb7e842ffddcbcdf92d55cc9cbb39b",
-      "size": 4669,
-      "downloadUrl": "https://github.com/Alnitak44/picmo/releases/download/v1.1.1/picmo-1.1.1.picora-plugin.zip",
-      "repositoryId": 1474570505,
-      "iconUrl": "https://raw.githubusercontent.com/Alnitak44/picora-plugins/main/icons/8baab88c89564fd83c9b77c6bc08b6764d3295c3cad37fe925b3f2aaf63ed1b7.svg",
-      "iconSha256": "8baab88c89564fd83c9b77c6bc08b6764d3295c3cad37fe925b3f2aaf63ed1b7",
-      "iconSize": 794
     },
     {
       "id": "io.github.alnitak44.picora.remit-ee",
